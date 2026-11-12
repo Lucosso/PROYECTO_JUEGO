@@ -131,7 +131,8 @@ public class CarrerasCoches {
         """);
 
         /*
-        
+            
+
         =============================
         | SEEGUNDO BLOQUE DE CODIGO |
         =============================
@@ -148,7 +149,7 @@ public class CarrerasCoches {
             System.out.print("Marque la opcion que quiera: ");
             opcion = sc.nextInt();
             System.out.println(" ");
-            
+
             /*
             
             ===========================
