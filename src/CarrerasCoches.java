@@ -229,7 +229,7 @@ public class CarrerasCoches {
                                         espera3Segundos.printStackTrace();
                                     }
 
-                                    // COMPRUEBO SI ESE COCHE YA ESTA EN EL GARAJE, SI NO ESTA LO COMPRARA Y LO AÑADIRA A EL ARRAY LIST
+                                    //  CON .contains COMPRUEBO SI ESE COCHE YA ESTA EN EL GARAJE, SI NO ESTA LO COMPRARA Y LO AÑADIRA A EL ARRAY LIST
 
                                     if (cochesComprados.contains(bmw)){
                                         System.out.println("No puedes comprar este coche otra vez, ya lo tienes");

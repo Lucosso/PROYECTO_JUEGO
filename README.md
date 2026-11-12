@@ -42,6 +42,7 @@ El juego se controla mediante un menú gestionado con una estructura `switch`.
 ## 🚗 Coches disponibles
 
 Cada coche muestra sus características de serie y las que alcanza **mejorado al máximo**.
+Cuando alcanza el nivel maximo el juego muestra un mensaje de que el componente esta ya al nivel maximo
 
 ### BMW M3 CS
 
