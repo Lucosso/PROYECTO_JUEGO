@@ -41,7 +41,6 @@ El juego se controla mediante un menú gestionado con una estructura `switch`.
 
 ---
 
-
 ## 🚗 Coches disponibles
 
 Cada coche muestra sus características de serie y las que alcanza **mejorado al máximo**.
