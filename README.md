@@ -29,6 +29,7 @@ El juego se controla mediante un menú gestionado con una estructura `switch`.
 
 ## 🎮 Menú principal
 
+
 | Opción | Modo | Descripción |
 |:------:|------|-------------|
 | 1 | **Ver garaje** | Muestra los coches que tienes comprados. |
@@ -36,6 +37,7 @@ El juego se controla mediante un menú gestionado con una estructura `switch`.
 | 3 | **Mejorar el coche** | Mejora Motor, Turbo, Transmisión y Ruedas. |
 | 4 | **Competir** | Elige un circuito y compite para ganar dinero. |
 | 5 | **Salir del juego** | Cierra el juego. |
+
 
 ---
 
