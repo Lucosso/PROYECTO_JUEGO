@@ -201,6 +201,7 @@ public class CarrerasCoches {
                         System.out.println("-----ELIGA EL COCHE QUE QUIERTA COMPRAR-----\n1) BMW M3 cs\n2) Mercedes AMG GT63\n3) Ferrari SF90\n4) Porsche GT3 RS\n5) Salir.\n");
                         opcionComprarCoche = sc.nextInt(); 
 
+
                         /*
                         
                         VAMOS A CREAR UNA ESTRUCTURA DE TIPO SWITCH PARA CADA CASO DE CADA COCHE
@@ -210,7 +211,8 @@ public class CarrerasCoches {
                         -IMPLEMENTARE LA FUNCION DE Thread.sleep PARA ESPERAR UNOS SEGUNDOS ANTES
                         DE MOSTRAR SI LA COMPRA FUE EXITOSA O EL SALDO ES INSUFICIENTE
                         
-                        */                    
+                        */
+                                          
                 
                         switch (opcionComprarCoche) {
                             case 1:

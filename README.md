@@ -107,7 +107,7 @@ Al competir, el jugador podrá elegir entre los siguientes circuitos:
 ## 🛠️ Tecnologías
 
 - Lenguaje: Java
-- Control del menú mediante estructura switch.
+- Control del menú mediante estructura `switch.`
 
 ---
 
