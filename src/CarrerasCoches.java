@@ -14,7 +14,7 @@ public class CarrerasCoches {
 
     // modularizaciones
     
-    // modularizacion de la explicacion
+    // MODULARIZACION DE LA EXPLICACION DEL JUEGO
 
     private static void mostrarExplicacion(){
         System.out.println("""
@@ -39,8 +39,30 @@ public class CarrerasCoches {
                 """);
     }
 
-    // modularizacion del menu de opciones para el usuario
 
+    // TABLA DE CARACTERISTICAS DE LOS COCHES
+
+    // declaramos las variables con private static para poder mostrar la tabla, del menu cuando el usuario selecciona la opcion de comprar coches
+    private static String bmw = "BMW M3 cs", mercedes = "Mercedes AMG GT63", ferrari = "Ferrari SF90", porsche = "Porsche GT3 RS";
+    private static int cvBmw = 450, cvMer = 480, cvFer = 880, cvPor = 450;
+    private static int velocidaMaximaBmw = 240, velocidaMaximaMer = 230, velocidaMaximaFer = 240, velocidaMaximaPor = 196;
+    private static double ceroCienBmw = 5.4, ceroCienMer = 4.3, ceroCienFer = 3.2, ceroCienPor = 4.2;
+    private static final double PRECIO_BMW = 85000.00, PRECIO_MERCEDES = 80000.00, PRECIO_FERRARI = 110000.00, PRECIO_PORSCHE = 150000.00;
+
+    // vamos montar la tabla con los datos para despues poder mostrarla en el main
+
+    private static void mostrarTablaDeCaracteristicasDeCoches(){
+
+        System.out.println("-----BIENVENIDO A LA TIENDA-----\n");
+        System.out.println("A continuacion le mostramos una tabla con los coches que tenemos disponibles en nuestra tienda\n");
+
+        System.out.printf("|%-20s|%-8s|%-20s|%-8s|%-8s%n", "MODELO", "CV", "VELOCIDAD MAXIMA", "CERO A CIEN", "PRECIO ");
+        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n",bmw , cvBmw , velocidaMaximaBmw, ceroCienBmw, PRECIO_BMW);
+        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", mercedes , cvMer , velocidaMaximaMer, ceroCienMer, PRECIO_MERCEDES);
+        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", ferrari , cvFer , velocidaMaximaFer, ceroCienFer, PRECIO_FERRARI);
+        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", porsche , cvPor, velocidaMaximaPor, ceroCienPor, PRECIO_PORSCHE);
+
+    }
 
 
 
@@ -70,64 +92,36 @@ public class CarrerasCoches {
         int[] nivelesFer = {1, 1, 1, 1};
         int[] nivelesPor = {1, 1, 1, 1};
 
-        /*
         
-        ===============================
-        | SEGUNDO BLOQUE DE VARIABLES |
-        ===============================
-
-        VARIABLES DE LOS COCHES PARA UTILIZARLAS EN LA TIENDA DEL JUEGO
         
-        */
-
-        //BMW M3 cs
-        String bmw = "BMW M3 cs";
-        int cvBmw = 450;
-        int velocidaMaximaBmw = 240;
-        double ceroCienBmw = 5.4;
+        //BMW
         //mejorar el cero a cien si el usuario mejora el motor del coche
         final double NIVELDOSBMWMOTOR = 4.9;
         final double NIVELTRESBMWMOTOR = 4.3;
         final double NIVELCUATROBMWMOTOR = 3.6;
-        //------------------------------
-        final double PRECIO_BMW = 85000.00;
-
-        // Mercedes AMG GT63
-        String mercedes = "Mercedes AMG GT63";
-        int cvMer = 480;
-        int velocidaMaximaMer = 230;
-        double ceroCienMer = 4.3;
+        
+        // MERCEDES
         //mejorar el cero a cien si el usuario mejora el motor del coche
         final double NIVELDOSMERMOTOR = 3.7;
         final double NIVELTRESMERMOTOR = 3.3;
         final double NIVELCUATROMERMOTOR = 2.8;
-        //------------------------------
-        final double PRECIO_MERCEDES = 80000.00;
+       
 
         //Ferrari SF90
-        String ferrari = "Ferrari SF90";
-        int cvFer = 880;
-        int velocidaMaximaFer = 240;
-        double ceroCienFer = 3.2;
+        
         //mejorar el cero a cien si el usuario mejora el motor del coche
         final double NIVELDOSFERMOTOR = 2.9;
         final double NIVELTRESFERMOTOR = 2.5;
         final double NIVELCUATROFFERMOTOR = 1.9;
-        //-------------------------------
-        final double PRECIO_FERRARI = 110000.00;
+       
 
         // Porsche gt3 rs
-        String porsche = "Porsche GT3 RS";
-        int cvPor = 450;
-        int velocidaMaximaPor = 196;
-        //--------------------------------
-        double ceroCienPor = 4.2;
+       
         //mejorar el cero a cien si el usuario mejora el motor del coche
         final double NIVELDOSPORMOTOR = 3.7;
         final double NIVELTRESPORMOTOR = 3.4;
         final double NIVELCUATROPORMOTOR = 2.9;
-        //--------------------------------
-        final double PRECIO_PORSCHE = 150000.00 ;
+       
 
         // MOSTRAMOS LA EXPLICACION DEL JUEGO QUE YA ESTA MODULARIZADO
 
@@ -188,16 +182,7 @@ public class CarrerasCoches {
                     
                     do {
 
-                        System.out.println("-----BIENVENIDO A LA TIENDA-----\n");
-                        System.out.println("A continuacion le mostramos una tabla con los coches que tenemos disponibles en nuestra tienda\n");
-                        
-                        // CREAMOS LA TALA CON EL MODELO, CV, VELOCIDAD MAXIMA, CERO A CIEN Y EL PRECIO DE CADA COCHE
-
-                        System.out.printf("|%-20s|%-8s|%-20s|%-8s|%-8s%n", "MODELO", "CV", "VELOCIDAD MAXIMA", "CERO A CIEN", "PRECIO ");
-                        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n",bmw , cvBmw , velocidaMaximaBmw, ceroCienBmw, PRECIO_BMW);
-                        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", mercedes , cvMer , velocidaMaximaMer, ceroCienMer, PRECIO_MERCEDES);
-                        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", ferrari , cvFer , velocidaMaximaFer, ceroCienFer, PRECIO_FERRARI);
-                        System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", porsche , cvPor, velocidaMaximaPor, ceroCienPor, PRECIO_PORSCHE);
+                        mostrarTablaDeCaracteristicasDeCoches();
 
                         System.out.println(" ");
                         
