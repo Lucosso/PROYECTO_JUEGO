@@ -12,6 +12,38 @@ import java.util.Scanner;
 
 public class CarrerasCoches {
 
+    // modularizaciones
+    
+    // modularizacion de la explicacion
+
+    private static void mostrarExplicacion(){
+        System.out.println("""
+                ==================================
+                | BIENVENIDO A CARRERAS DE COCHES |
+                ==================================
+
+                EN ESTE JUEGO TENDRÁS QUE COMPRAR UN COCHE INICIAL CON
+                UN SALDO INICIAL DE 100.000€. TENDRÁS QUE ELEGIR ENTRE LOS
+                4 COCHES QUE HAY EN ESTE JUEGO.
+
+                TENDRÁS VARIAS OPCIONES QUE YA VERÁS CUANDO ENTRES EN EL
+                JUEGO, ENTRE ELLAS TU GARAJE Y EL TALLER, DONDE PODRÁS
+                MEJORAR TUS COCHES PARA QUE DEN EL MÁXIMO DE SU POTENCIA
+                EN EL CIRCUITO.
+                ================================================================
+                |                  ESPEREMOS QUE TE GUSTE ;)                   |
+                ================================================================
+
+                !!!! IMPORTANTE: INTENTA NO QUEDARTE EN 0 EUROS, YA
+                NO PODRÁS RECUPERAR MÁS DINERO Y CAERÁS EN BANCARROTA !!!
+                """);
+    }
+
+    // modularizacion del menu de opciones para el usuario
+
+
+
+
     public static void main(String[] args) {
         
         Scanner sc = new Scanner(System.in);
@@ -97,38 +129,9 @@ public class CarrerasCoches {
         //--------------------------------
         final double PRECIO_PORSCHE = 150000.00 ;
 
-        /*
-        
-        ===========================
-        | PRIMER BLOQUE DE CODIGO |
-        ===========================
-        
-        EN ESTE BLOQUE LO QUE VAMOS HACER ES DECIR DE QUE VA EL JUEGO Y LAS REGLAS QUE VA A TENER
+        // MOSTRAMOS LA EXPLICACION DEL JUEGO QUE YA ESTA MODULARIZADO
 
-        */
-
-        System.out.println("""
-                    ==================================
-                    | BIENVENDO A CARRERAS DE COCHES |
-                    ==================================
-                
-        EN ESTE JUEGO TENDRAS QUE COMPRAR UN COCHE INICIAL CON
-        UN SALDO INICIAL DE 100.000€. TENDRAS QUE ELEGIR ENTRE LOS
-        4 COCHES QUE HAY EN ESTE JUEGO.
-
-        TENDRAS VARIAS OPCIONES QUE YA VERAS CUANDO ENTRES EN EL
-        JUEGO, ENTRE ELLAS TENDRAS TU GARAJE Y EL TALLER DONDE PODRAS
-        MEJORAR TUS COCHES PARA QUE DEN EL MAXIMO DE SU POTENCIA EN EL
-        CICUITO.
-        ================================================================
-        |                  ESPEREMOS QUE TE GUSTE ;)                   |
-        ================================================================
-
-                !!!! IMPORTANTEEEE, INTENTE NO QUEDARSE EN 0 EUROS YA
-                NO VA A PODER RECUPERAR MAS DINERO Y USTED VA A CAER EN
-                BANCA ROTA !!!
-
-        """);
+        mostrarExplicacion();
 
         /*
             
@@ -975,260 +978,309 @@ public class CarrerasCoches {
                             boolean victoria = false;
                             int resultado = rndm.nextInt(2);
                             // declaro un do while para que cuando el usuario tenga que apostar por la carrera tenga que meter si o si una cantidad inferior a su saldo
+
+                            boolean salir = false;
+                            boolean saldoCero = false;
+
                             do {
+
+                                
                                 
                                 if (opcionCircuito == 1){
                                     System.out.println("A elegido usted el ciruito de Monaco (Monaco)\n");
                                     System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
-                                    cantidadApostar = sc.nextDouble();
+                                    
+                                    
+                                    // si el usuario mete una cantidda superior a su saldo preguntara otra vez al usuario que cantida quiere apostar
+                                    do {
+                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
+                                        cantidadApostar = sc.nextDouble();
+
+                                        if (cantidadApostar > saldoInicial){
+                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
+                                            
+                                        }
+
+
+                                    } while (cantidadApostar > saldoInicial);
                                     
                                     // si el usuario pulsa 5 saldra del circuito
                                     if (cantidadApostar == 5){
                                         System.out.println("Saliendo...");
-                                        break;
-                                    }
-
-                                    System.out.println("\n");
-
-                                    // si el usuario mete una cantidda superior a su saldo preguntara otra vez al usuario que cantida quiere apostar
-                                    if (cantidadApostar > saldoInicial){
-                                        System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                        break;
-                                    }
-                                    System.out.println("\n");
-                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                    // declaro variable para hacer una cuanta atras para empezar la carrera
-                                    int cuentaAtras = 3;
-
-                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                        try {
-                                        Thread.sleep(1000);
-                                        } catch (InterruptedException espera1Segundos){
-                                            espera1Segundos.printStackTrace();
-                                        }
-                                    }
-                                    System.out.println("!!! YAA ¡¡¡\n");
-                                    System.out.println("Carrera en curso...");
-
-
-                                    try {
-                                        Thread.sleep(5000);
-                                    } catch (InterruptedException espera5Segundos){
-                                        espera5Segundos.printStackTrace();
-                                    }
-
-                                    if (resultado == 1){
-                                        victoria = true;
-                                        System.out.println("!!! A GANADOO ¡¡¡");
-                                        System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                        saldoInicial += cantidadApostar;
-                                        System.out.println("Saldo actual: " + saldoInicial);
+                                        salir = true;
                                     }else{
-                                        victoria = false;
-                                        saldoInicial -= cantidadApostar;
-                                        System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                        System.out.println("Saldo restante: " + saldoInicial);
-                                        
+
+                                        System.out.println("\n");
+                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                        // declaro variable para hacer una cuanta atras para empezar la carrera
+                                        int cuentaAtras = 3;
+
+                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                            try {
+                                            Thread.sleep(1000);
+                                            } catch (InterruptedException espera1Segundos){
+                                                espera1Segundos.printStackTrace();
+                                            }
+                                        }
+                                        System.out.println("!!! YAA ¡¡¡\n");
+                                        System.out.println("Carrera en curso...");
+
+
+                                        try {
+                                            Thread.sleep(5000);
+                                        } catch (InterruptedException espera5Segundos){
+                                            espera5Segundos.printStackTrace();
+                                        }
+
+                                        if (resultado == 1){
+                                            victoria = true;
+                                            System.out.println("!!! A GANADOO ¡¡¡");
+                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
+                                            saldoInicial += cantidadApostar;
+                                            System.out.println("Saldo actual: " + saldoInicial);
+                                        }else{
+                                            victoria = false;
+                                            saldoInicial -= cantidadApostar;
+                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
+                                            System.out.println("Saldo restante: " + saldoInicial);
+                                            
+                                        }
+
+                                        try {
+                                            Thread.sleep(2000);
+                                        } catch (InterruptedException espera2Segundos){
+                                            espera2Segundos.printStackTrace();
+                                            break;
+                                        }
+
                                     }
 
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                        break;
-                                    }
+                                    
 
 
                                 }else if (opcionCircuito == 2){
                                     System.out.println("A elegido usted el ciruito de Jarama (España)");
                                     System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    System.out.print("Cuanta cantidad va a apostar o pulse 5 para salir");
-                                    cantidadApostar = sc.nextDouble();
+
+
+                                    do {
+                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
+                                        cantidadApostar = sc.nextDouble();
+                                        
+                                        if (cantidadApostar > saldoInicial){
+                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
+                                            
+                                        }
+
+
+                                    } while (cantidadApostar > saldoInicial);
 
                                     if (cantidadApostar == 5){
                                         System.out.println("Saliendo...");
-                                        break;
-                                    }
-
-                                    if (cantidadApostar > saldoInicial){
-                                        System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                        break;
-                                    }
-                                    System.out.println("\n");
-                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                    // declaro variable para hacer una cuanta atras para empezar la carrera
-                                    int cuentaAtras = 3;
-
-                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                        try {
-                                        Thread.sleep(1000);
-                                        } catch (InterruptedException espera1Segundos){
-                                            espera1Segundos.printStackTrace();
-                                        }
-                                    }
-                                    System.out.println("!!! YAA ¡¡¡\n");
-                                    System.out.println("Carrera en curso...");
-
-
-                                    try {
-                                        Thread.sleep(5000);
-                                    } catch (InterruptedException espera5Segundos){
-                                        espera5Segundos.printStackTrace();
-                                    }
-
-                                    if (resultado == 1){
-                                        victoria = true;
-                                        System.out.println("!!! A GANADOO ¡¡¡");
-                                        System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                        saldoInicial += cantidadApostar;
-                                        System.out.println("Saldo actual: " + saldoInicial);
+                                        salir = true;
                                     }else{
-                                        victoria = false;
-                                        saldoInicial -= cantidadApostar;
-                                        System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                        System.out.println("Saldo restante: " + saldoInicial);
-                                    }
 
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                        break;
+                                        System.out.println("\n");
+                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                        // declaro variable para hacer una cuanta atras para empezar la carrera
+                                        int cuentaAtras = 3;
+
+                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                            try {
+                                            Thread.sleep(1000);
+                                            } catch (InterruptedException espera1Segundos){
+                                                espera1Segundos.printStackTrace();
+                                            }
+                                        }
+                                        System.out.println("!!! YAA ¡¡¡\n");
+                                        System.out.println("Carrera en curso...");
+
+
+                                        try {
+                                            Thread.sleep(5000);
+                                        } catch (InterruptedException espera5Segundos){
+                                            espera5Segundos.printStackTrace();
+                                        }
+
+                                        if (resultado == 1){
+                                            victoria = true;
+                                            System.out.println("!!! A GANADOO ¡¡¡");
+                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
+                                            saldoInicial += cantidadApostar;
+                                            System.out.println("Saldo actual: " + saldoInicial);
+                                        }else{
+                                            victoria = false;
+                                            saldoInicial -= cantidadApostar;
+                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
+                                            System.out.println("Saldo restante: " + saldoInicial);
+                                        }
+
+                                        try {
+                                            Thread.sleep(2000);
+                                        } catch (InterruptedException espera2Segundos){
+                                            espera2Segundos.printStackTrace();
+                                            break;
+                                        }
+
                                     }
+                                    
 
 
                                 }else if (opcionCircuito == 3){
-                                    
                                     System.out.println("A elegido usted el ciruito de Nurburgrind (Alemania)");
                                     System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    System.out.print("Cuanta cantidad va a apostar o pulse 5 para salir: ");
-                                    cantidadApostar = sc.nextDouble();
+                                    
 
-                                    if (cantidadApostar > saldoInicial){
-                                        System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                        break;
-                                    }
+                                    do {
+                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
+                                        cantidadApostar = sc.nextDouble();
+                                        
+                                        if (cantidadApostar > saldoInicial){
+                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
+                                            
+                                        }
 
-                                    System.out.println("\n");
-                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
 
-                                    // declaro variable para hacer una cuanta atras para empezar la carrera
-                                    int cuentaAtras = 3;
+                                    } while (cantidadApostar > saldoInicial);
 
-                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
 
-                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                    if(cantidadApostar == 5){
+                                        System.out.println("Saliendo...");
+                                        salir = true;
+                                    }else{
+
+                                        System.out.println("\n");
+                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                        // declaro variable para hacer una cuanta atras para empezar la carrera
+                                        int cuentaAtras = 3;
+
+                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                            try {
+                                            Thread.sleep(1000);
+                                            } catch (InterruptedException espera1Segundos){
+                                                espera1Segundos.printStackTrace();
+                                            }
+                                        }
+                                        System.out.println("!!! YAA ¡¡¡\n");
+                                        System.out.println("Carrera en curso...");
+
+
                                         try {
-                                        Thread.sleep(1000);
-                                        } catch (InterruptedException espera1Segundos){
-                                            espera1Segundos.printStackTrace();
+                                            Thread.sleep(5000);
+                                        } catch (InterruptedException espera5Segundos){
+                                            espera5Segundos.printStackTrace();
+                                        }
+
+                                        if (resultado == 1){
+                                            victoria = true;
+                                            System.out.println("!!! A GANADOO ¡¡¡");
+                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
+                                            saldoInicial += cantidadApostar;
+                                            System.out.println("Saldo actual: " + saldoInicial);
+                                        }else{
+                                            victoria = false;
+                                            saldoInicial -= cantidadApostar;
+                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
+                                            System.out.println("Saldo restante: " + saldoInicial);
+                                        }
+
+                                        try {
+                                            Thread.sleep(2000);
+                                        } catch (InterruptedException espera2Segundos){
+                                            espera2Segundos.printStackTrace();
+                                        
                                         }
                                     }
-                                    System.out.println("!!! YAA ¡¡¡\n");
-                                    System.out.println("Carrera en curso...");
 
-
-                                    try {
-                                        Thread.sleep(5000);
-                                    } catch (InterruptedException espera5Segundos){
-                                        espera5Segundos.printStackTrace();
-                                    }
-
-                                    if (resultado == 1){
-                                        victoria = true;
-                                        System.out.println("!!! A GANADOO ¡¡¡");
-                                        System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                        saldoInicial += cantidadApostar;
-                                        System.out.println("Saldo actual: " + saldoInicial);
-                                    }else{
-                                        victoria = false;
-                                        saldoInicial -= cantidadApostar;
-                                        System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                        System.out.println("Saldo restante: " + saldoInicial);
-                                    }
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                    }
                                 }else if (opcionCircuito == 4){
+
                                     System.out.println("A elegido usted el ciruito de Jerez (España)");
                                     System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    System.out.print("Cuanta cantidad va a apostar o pulse 5 para salir: ");
-                                    cantidadApostar = sc.nextDouble();
+                                    
+
+                                    do {
+                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
+                                        cantidadApostar = sc.nextDouble();
+                                        
+                                        if (cantidadApostar > saldoInicial){
+                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
+                                            
+                                        }
+
+
+                                    } while (cantidadApostar > saldoInicial);
 
                                     if (cantidadApostar == 5){
                                         System.out.println("Saliendo...");
-                                        break;
-                                    }
-
-                                    if (cantidadApostar > saldoInicial){
-                                        System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                        break;
-                                    }
-                                    System.out.println("\n");
-                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                    // declaro variable para hacer una cuanta atras para empezar la carrera
-                                    int cuentaAtras = 3;
-
-                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                        try {
-                                        Thread.sleep(1000);
-                                        } catch (InterruptedException espera1Segundos){
-                                            espera1Segundos.printStackTrace();
-                                        }
-                                    }
-                                    System.out.println("!!! YAA ¡¡¡\n");
-                                    System.out.println("Carrera en curso...");
-
-
-                                    try {
-                                        Thread.sleep(5000);
-                                    } catch (InterruptedException espera5Segundos){
-                                        espera5Segundos.printStackTrace();
-                                    }
-
-                                    if (resultado == 1){
-                                        victoria = true;
-                                        System.out.println("!!! A GANADOO ¡¡¡");
-                                        System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                        saldoInicial += cantidadApostar;
-                                        System.out.println("Saldo actual: " + saldoInicial);
+                                        salir = true;
                                     }else{
-                                        victoria = false;
-                                        saldoInicial -= cantidadApostar;
-                                        System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                        System.out.println("Saldo restante: " + saldoInicial);
-                                    }
 
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                        break;
-                                    }
+                                        System.out.println("\n");
+                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                        // declaro variable para hacer una cuanta atras para empezar la carrera
+                                        int cuentaAtras = 3;
+
+                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                            try {
+                                            Thread.sleep(1000);
+                                            } catch (InterruptedException espera1Segundos){
+                                                espera1Segundos.printStackTrace();
+                                            }
+                                        }
+                                        System.out.println("!!! YAA ¡¡¡\n");
+                                        System.out.println("Carrera en curso...");
+
+
+                                        try {
+                                            Thread.sleep(5000);
+                                        } catch (InterruptedException espera5Segundos){
+                                            espera5Segundos.printStackTrace();
+                                        }
+
+                                        if (resultado == 1){
+                                            victoria = true;
+                                            System.out.println("!!! A GANADOO ¡¡¡");
+                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
+                                            saldoInicial += cantidadApostar;
+                                            System.out.println("Saldo actual: " + saldoInicial);
+                                        }else{
+                                            victoria = false;
+                                            saldoInicial -= cantidadApostar;
+                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
+                                            System.out.println("Saldo restante: " + saldoInicial);
+                                        }
+
+                                        try {
+                                            Thread.sleep(2000);
+                                        } catch (InterruptedException espera2Segundos){
+                                            espera2Segundos.printStackTrace();
+                                            break;
+                                        }
+
+                                    }     
                                 }else{
                                     if (opcionCircuito == 5){
                                         System.out.println("Saliendo de circuitos...\n");
-                                        break;
+                                        salir = true;
                                     }
                                 }
-                            } while (cantidadApostar < saldoInicial);
+                            } while (!salir && saldoInicial > 0);
                             
 
                     } while (opcionCircuito != 5);
