@@ -86,6 +86,16 @@ public class CarrerasCoches {
         // declaro los niveles de los componentes de cada coche
         // los declaro aqui ya que al declararlos dentro del bucle en el que estan las mejoras de los componentes
         // los niveles no se van a mejorar ya que al hacer una vuelta los niveles se machacan y se vuelven a inicializar a 1.
+        
+        /*
+                
+            estos vectores que declaro son los niveles de los componentes de los coches
+            Primera posicion: nivel 1 del motor
+            Segunda posicion: nivel 1 del turbo
+            Tercera posicion: nivel 1 de la transmision
+            Cuarta posicicion: nivel 1 de las ruedas 
+                            
+        */
 
         int[] nivelesBmw = {1, 1, 1, 1};
         int[] nivelesMer = {1, 1, 1, 1};
@@ -456,19 +466,7 @@ public class CarrerasCoches {
                                 } catch (InterruptedException espera2Segundos){
                                     espera2Segundos.printStackTrace();
                                 }
-                            }
-
-                            /*
-                
-                            estos vectores que declaro son los niveles de los componentes de los coches
-                            Primera posicion: nivel 1 del motor
-                            Segunda posicion: nivel 1 del turbo
-                            Tercera posicion: nivel 1 de la transmision
-                            Cuarta posicicion: nivel 1 de las ruedas 
-                            
-                            */
-
-                            
+                            }                           
 
                             // subimos el motor de nivel
 
@@ -924,20 +922,22 @@ public class CarrerasCoches {
                     break;
                 case 4:
 
+                    boolean cochesCero = false;
+
                     if (cochesComprados.size() == 0){
-                        System.out.println("No puede competir todavia, Compre algun coche para competir...\n");
-                        break;
-                    }
-                    
-                    // DECLARO LA VARIBALE PARA LA OPCION DEL CIRCUTO
-                    int opcionCircuito;
+                    System.out.println("No puede competir todavia, Compre algun coche para competir...\n");
+                    cochesCero = true;
+                    }else{
 
-                    System.out.println("-----BIENVENIDO A LOS CIRCUITOS-----\n");
-                    System.out.println("Aqui tendras varios circuitos del mundo los cuales tendras que competir\npara ganar dinero y poder mejorar los coches\nde tu garaje.");
+                        // DECLARO LA VARIBALE PARA LA OPCION DEL CIRCUTO
+                        int opcionCircuito;
 
-                    do {
-                        
-                        System.out.println("""
+                        System.out.println("-----BIENVENIDO A LOS CIRCUITOS-----\n");
+                        System.out.println("Aqui tendras varios circuitos del mundo los cuales tendras que competir\npara ganar dinero y poder mejorar los coches\nde tu garaje.");
+
+                        do {
+                            
+                            System.out.println("""
                             ===================================
                             | ELIJA EL CIRCUTO PARA COMPETIR: |
                             ===================================
@@ -1266,9 +1266,8 @@ public class CarrerasCoches {
                                     }
                                 }
                             } while (!salir && saldoInicial > 0);
-                            
-
-                    } while (opcionCircuito != 5);
+                        } while (opcionCircuito != 5 && saldoInicial > 0);
+                    }
 
                     break;
                 case 5:
