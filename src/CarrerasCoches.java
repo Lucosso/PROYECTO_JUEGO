@@ -56,7 +56,7 @@ public class CarrerasCoches {
         System.out.println(ColoresJuego.CIAN + "-----BIENVENIDO A LA TIENDA-----\n");   
         System.out.println("A continuacion le mostramos una tabla con los coches que tenemos disponibles en nuestra tienda\n" + ColoresJuego.RESET);
 
-        System.out.printf(ColoresJuego.VERDE + +"|%-20s|%-8s|%-20s|%-8s|%-8s%n", "MODELO", "CV", "VELOCIDAD MAXIMA", "CERO A CIEN", "PRECIO " + ColoresJuego.RESET);
+        System.out.printf(ColoresJuego.VERDE +"|%-20s|%-8s|%-20s|%-8s|%-8s%n", "MODELO", "CV", "VELOCIDAD MAXIMA", "CERO A CIEN", "PRECIO " + ColoresJuego.RESET);
         System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n",bmw , cvBmw , velocidaMaximaBmw, ceroCienBmw, PRECIO_BMW);
         System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", mercedes , cvMer , velocidaMaximaMer, ceroCienMer, PRECIO_MERCEDES);
         System.out.printf("|%-20s|%-8d|%-20d|%-11.1f|%-8s%n", ferrari , cvFer , velocidaMaximaFer, ceroCienFer, PRECIO_FERRARI);
@@ -64,12 +64,13 @@ public class CarrerasCoches {
 
     }
 
+    // MODULARIZAR EL CASO UNO DEL JUEGO
+
 
 
     public static void main(String[] args) {
         
         Scanner sc = new Scanner(System.in);
-
         /*
         ============================
         |PRIMER BLOQUE DE VARIABLES|
@@ -153,8 +154,7 @@ public class CarrerasCoches {
 
             System.out.println("1) Ver garaje.\n2) Comprar coches.\n3) Mejorar coche.\n4) Competir.\n5) Salir.\n");
 
-            System.out.print("Marque la opcion que quiera: ");
-            opcion = sc.nextInt();
+            opcion = LectorConsola.pedirEntero(sc, "Indique la opcion que quiera: ", 1, 5);
             System.out.println(" ");
 
             /*
@@ -196,10 +196,10 @@ public class CarrerasCoches {
 
                         System.out.println(" ");
                         
-                        System.out.println(ColoresJuego.VERDE + +"SALDO DISPONIBLE:\n" + saldoInicial + ColoresJuego.RESET);
+                        System.out.println(ColoresJuego.VERDE +"SALDO DISPONIBLE:\n" + saldoInicial + ColoresJuego.RESET);
 
                         System.out.println(ColoresJuego.CIAN+"-----ELIGA EL COCHE QUE QUIERA COMPRAR-----\n1) BMW M3 cs\n2) Mercedes AMG GT63\n3) Ferrari SF90\n4) Porsche GT3 RS\n5) Salir.\n"+ColoresJuego.RESET);
-                        opcionComprarCoche = sc.nextInt(); 
+                        opcionComprarCoche = LectorConsola.pedirEntero(sc, "Comprar coche: ", 1, 5) ;
 
 
                         /*
@@ -220,7 +220,7 @@ public class CarrerasCoches {
                                 if (saldoInicial >= PRECIO_BMW) {
                                     
                                     // PONEMOS LA FRASE DE COMRA EN CURSO PARA QUE SE SEPA QUE SE ESTA HACIENDO LA COMPRA
-                                    System.out.println(ColoresJuego.VERDE ++"COMPRA EN CURSO...\n"+ColoresJuego.RESET);
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
 
                                     
 
@@ -236,7 +236,7 @@ public class CarrerasCoches {
                                     if (cochesComprados.contains(bmw)){
                                         System.out.println(ColoresJuego.ROJO+"No puedes comprar este coche otra vez, ya lo tienes"+ColoresJuego.RESET);
                                     }else{
-                                        System.out.println(ColoresJuego.VERDE ++"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + bmw + "\n"+ColoresJuego.RESET);
+                                        System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + bmw + "\n"+ColoresJuego.RESET);
                                         saldoInicial = saldoInicial - PRECIO_BMW;
                                         cochesComprados.add(bmw); // añadimos el coche que a acaba de comprar a la lista de cochesComprados
                                         System.out.println("Se acaba de añadir a tu garaje el coche: " + bmw + "\n"); // le decimos que se acaba de añadir
@@ -251,7 +251,7 @@ public class CarrerasCoches {
 
                                 } else{
 
-                                    System.out.println(ColoresJuego.VERDE ++"COMPRA EN CURSO...\n"+ColoresJuego.RESET);
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
 
                                     try {
                                         Thread.sleep(2000);
@@ -260,7 +260,7 @@ public class CarrerasCoches {
                                     }
 
                                     if (saldoInicial < PRECIO_BMW){
-                                        System.out.println(ColoresJuego.ROJO+"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
+                                        System.out.println(ColoresJuego.ROJO +"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
                                     }
                                 }
 
@@ -271,7 +271,7 @@ public class CarrerasCoches {
 
                                 if (saldoInicial >= PRECIO_MERCEDES) {
 
-                                    System.out.println(ColoresJuego.VERDE ++"COMPRA EN CURSO...\n"+ColoresJuego.RESET);
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
 
                                     try {
                                         Thread.sleep(2000);
@@ -282,7 +282,7 @@ public class CarrerasCoches {
                                     if (cochesComprados.contains(mercedes)){
                                         System.out.println(ColoresJuego.ROJO+"ERROR. No puedes comprar este coche ya lo tienes."+ColoresJuego.RESET);
                                     }else{
-                                        System.out.println(ColoresJuego.VERDE ++"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + mercedes + "\n"+ColoresJuego.RESET);
+                                        System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + mercedes + "\n"+ColoresJuego.RESET);
                                         saldoInicial = saldoInicial - PRECIO_MERCEDES;
                                         cochesComprados.add(mercedes);
                                         System.out.println("Se acaba de añadir a tu garaje el coche: " + mercedes + "\n");
@@ -297,7 +297,7 @@ public class CarrerasCoches {
 
                                 } else{
 
-                                    System.out.println(ColoresJuego.VERDE ++"COMPRA EN CURSO...\n"+ColoresJuego.RESET);
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" +ColoresJuego.RESET);
 
                                     try {
                                         Thread.sleep(2000);
@@ -315,7 +315,7 @@ public class CarrerasCoches {
 
                                 if (saldoInicial >= PRECIO_FERRARI) {
 
-                                    System.out.println(ColoresJuego.VERDE ++"COMPRA EN CURSO...\n"+ColoresJuego.RESET);
+                                    System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" +ColoresJuego.RESET);
 
                                     try {
                                         Thread.sleep(2000);
@@ -324,9 +324,9 @@ public class CarrerasCoches {
                                     }
 
                                     if (cochesComprados.contains(ferrari)){
-                                        System.out.println("ERROR. No puedes comprar este coche, ya lo tienes");
+                                        System.out.println(ColoresJuego.ROJO + "ERROR. No puedes comprar este coche, ya lo tienes" + ColoresJuego.RESET);
                                     }else{
-                                        System.out.println("¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + ferrari + "\n");
+                                        System.out.println(ColoresJuego.VERDE + "¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + ferrari + "\n" + ColoresJuego.RESET);
                                         saldoInicial = saldoInicial - PRECIO_FERRARI;
                                         cochesComprados.add(ferrari);
                                         System.out.println("Se acaba de añadir a tu garaje el coche: " + ferrari + "\n");
@@ -340,14 +340,14 @@ public class CarrerasCoches {
                                     }
 
                                 } else{
-                                    System.out.println("COMPRA EN CURSO...\n");
+                                    System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" + ColoresJuego.RESET);
                                     try {
                                         Thread.sleep(2000);
                                     } catch (InterruptedException espera3Segundos){
                                         espera3Segundos.printStackTrace();
                                     }
                                     if (saldoInicial < PRECIO_FERRARI){
-                                        System.out.println("¡¡¡ ERROR. SALDO INSUFICIENTE !!!");
+                                        System.out.println(ColoresJuego.ROJO + "¡¡¡ ERROR. SALDO INSUFICIENTE !!!" + ColoresJuego.RESET);
                                     }
                                 }
 
@@ -355,7 +355,7 @@ public class CarrerasCoches {
                             case 4:
 
                                 if (saldoInicial >= PRECIO_PORSCHE) {
-                                    System.out.println("COMPRA EN CURSO...\n");
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
 
                                     try {
                                         Thread.sleep(2000);
@@ -364,7 +364,7 @@ public class CarrerasCoches {
                                     }
 
                                     if (cochesComprados.contains(porsche)){
-                                        System.out.println("ERROR. No puede comprar este coche, ya lo tiene");
+                                        System.out.println(ColoresJuego.ROJO + "ERROR. No puede comprar este coche, ya lo tiene" + ColoresJuego.RESET);
                                     }else{
                                         System.out.println("¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + porsche + "\n");
                                         saldoInicial = saldoInicial - PRECIO_PORSCHE;
@@ -380,7 +380,7 @@ public class CarrerasCoches {
                                     }
 
                                 } else{
-                                    System.out.println("COMPRA EN CURSO...\n");
+                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
                                     try {
                                         Thread.sleep(2000);
                                     } catch (InterruptedException espera3Segundos){
@@ -388,7 +388,7 @@ public class CarrerasCoches {
                                     }
 
                                     if (saldoInicial < PRECIO_PORSCHE){
-                                        System.out.println("¡¡¡ERROR. SALDO INSUFICIENTE !!!\n");
+                                        System.out.println(ColoresJuego.ROJO + "¡¡¡ERROR. SALDO INSUFICIENTE !!!\n" + ColoresJuego.RESET);
                                     }
                                 }
 
@@ -400,24 +400,22 @@ public class CarrerasCoches {
 
                     } while (opcionComprarCoche != 5);
 
-                    break;
+                    break; // para volver al menu principal
 
                     
                 case 3:
                     
-                    if (cochesComprados.size() == 0){
-                        System.out.println("No puedes acceder al garaje ya que no tiene ningun coche :/\n");
-                        break;
-                    }
-
+                    boolean ningunCoche = false;
                     int k = 0;
                     int opcionModificacion = 0;
                     int cocheElegido;
 
-                    // lo que hago aqui es que si el juegador mete una opcion que no corresponde a ningun puesto de el coche que tenga
-                    // la pregunta se repetira hasta que meta la posicion en la que corresponda el coche que tenga el jugador
+                    if (cochesComprados.size() == 0){
+                        System.out.println("No puedes acceder al taller ya que no tiene ningun coche :/\n");
+                        ningunCoche = true;
+                    }else{
 
-                    do {
+                        
 
                         System.out.println("-----BIENVENIDO AL TALLER-----\n");
                         System.out.println("-----TUS COCHES DISPONIBLES-----");
@@ -425,39 +423,31 @@ public class CarrerasCoches {
                         for (k = 0; k < cochesComprados.size(); k++){
                             System.out.println((k + 1) + ") " + cochesComprados.get(k));
                         }
-                        System.out.print("¿Que coche quieres mejorar?: ");
-                        cocheElegido = sc.nextInt();
+                        
+                        cocheElegido = LectorConsola.pedirEntero(sc, "¿Que coche vas a querer mejorar?", 1, cochesComprados.size());
 
-                        //si el jugador introduce un numero superior o inferio a los coches que tiene en el garaje le dara error y el programa pregunta de nuevo
-
-                        if (cocheElegido < 1 || cocheElegido > cochesComprados.size()){
-                            System.out.println("ERROR. Opcion no valida intenlo de nuevo...\n");
-                            try {
+                        try {
                                 Thread.sleep(2000);
                             } catch (InterruptedException espera2Segundos){
                                 espera2Segundos.printStackTrace();
                             }
-                        }
-                        
-                    } while (cocheElegido < 1 || cocheElegido > cochesComprados.size());
 
-                    int i = 0;
+                        int i = 0;
 
-                    for (i = 0; i < cochesComprados.size(); i++){
-                        System.out.println("Has elegido mejorar el coche -> " + cochesComprados.get(i));
-                        
-                        int j = 0;
-                        System.out.println("-----COMPONENTES DEL COCHE A MEJORAR-----");
-                        String[] componentesCochesMejorar = {"Motor 100 ", "Turbo 150 ", "Transmision 300 ", "Ruedas 230 "};
+                        for (i = 0; i < cochesComprados.size(); i++){
+                            System.out.println("Has elegido mejorar el coche -> " + cochesComprados.get(i));
+                            
+                            int j = 0;
+                            System.out.println("-----COMPONENTES DEL COCHE A MEJORAR-----");
+                            String[] componentesCochesMejorar = {"Motor 100 ", "Turbo 150 ", "Transmision 300 ", "Ruedas 230 "};
 
-                        for (j = 0; j < componentesCochesMejorar.length; j++){
-                            System.out.println((j + 1) + ")" + componentesCochesMejorar[j]);
-                        }
+                            for (j = 0; j < componentesCochesMejorar.length; j++){
+                                System.out.println((j + 1) + ")" + componentesCochesMejorar[j]);
+                            }
 
-                        do {
-                                                        
-                            System.out.print("¿Que componente del " + cochesComprados.get(i) + " va a querer mejorar?: \n" );
-                            opcionModificacion = sc.nextInt();
+                            
+                                
+                            opcionModificacion = LectorConsola.pedirEntero(sc, "¿Que componente del coche va a querer mejorar?", 1, componentesCochesMejorar.length);
 
                             if (opcionModificacion < 1 || opcionModificacion > componentesCochesMejorar.length){
                                 System.out.println("ERROR. La opcion no es correcta. Intentelo de nuevo");
@@ -496,7 +486,7 @@ public class CarrerasCoches {
                                             System.out.println("Saldo restante: " + saldoInicial);
                                         }else{
                                             if(nivelesBmw[0] == 4){
-                                               System.out.println("¡¡¡ NIVEL MAXIMO !!!");
+                                            System.out.println("¡¡¡ NIVEL MAXIMO !!!");
                                             }
                                         }
 
@@ -906,16 +896,17 @@ public class CarrerasCoches {
 
                             
                                 default:
-                                    if (opcionModificacion <= 5){
-                                        break;
-                                    }
-
-                                    
-                                    
+                                    break;       
                             }
-
-                        } while (opcionModificacion < 1 || opcionModificacion > componentesCochesMejorar.length );
+                        }
                     }
+
+                    
+
+                    // lo que hago aqui es que si el juegador mete una opcion que no corresponde a ningun puesto de el coche que tenga
+                    // la pregunta se repetira hasta que meta la posicion en la que corresponda el coche que tenga el jugador
+
+                    
 
                     
 
@@ -925,8 +916,8 @@ public class CarrerasCoches {
                     boolean cochesCero = false;
 
                     if (cochesComprados.size() == 0){
-                    System.out.println("No puede competir todavia, Compre algun coche para competir...\n");
-                    cochesCero = true;
+                        System.out.println("No puede competir todavia, Compre algun coche para competir...\n" + ColoresJuego.RESET);
+                        cochesCero = true;
                     }else{
 
                         // DECLARO LA VARIBALE PARA LA OPCION DEL CIRCUTO
@@ -935,338 +926,299 @@ public class CarrerasCoches {
                         System.out.println("-----BIENVENIDO A LOS CIRCUITOS-----\n");
                         System.out.println("Aqui tendras varios circuitos del mundo los cuales tendras que competir\npara ganar dinero y poder mejorar los coches\nde tu garaje.");
 
+                        
+                            
+                        System.out.println("""
+                        ===================================
+                        | ELIJA EL CIRCUTO PARA COMPETIR: |
+                        ===================================
+
+                        1) Circuito de Monaco (Monaco)
+                        2) Circuito de Jarama (España)
+                        3) Circuito de Nurburgring (Alemania)
+                        4) Circuito de Jerez (España)
+                        5) Salir de circuitos
+
+                        """);
+                        
+                        opcionCircuito = LectorConsola.pedirEntero(sc, "¿En que circuito va a querer competir?", 1, 6);
+
+                        // creamos la funcion random para poder mostrar si a perdido o a ganado
+                        // declaro una variable para guardar la cantidad que el usuario va a apostar
+                        // y despues creo otra variable para la victoria
+                        // declaro la variable resultado para poder expresar que si sale 0 a perdido pero si sale uno a ganado
+
+                        Random rndm = new Random();
+                        double cantidadApostar = 0;
+                        boolean victoria = false;
+                        int resultado = rndm.nextInt(2);
+                        // declaro un do while para que cuando el usuario tenga que apostar por la carrera tenga que meter si o si una cantidad inferior a su saldo
+
+                        boolean salir = false;
+                        boolean saldoCero = false;
+
                         do {
+
                             
-                            System.out.println("""
-                            ===================================
-                            | ELIJA EL CIRCUTO PARA COMPETIR: |
-                            ===================================
-
-                            1) Circuito de Monaco (Monaco)
-                            2) Circuito de Jarama (España)
-                            3) Circuito de Nurburgring (Alemania)
-                            4) Circuito de Jerez (España)
-                            5) Salir de circuitos
-
-                            """);
                             
-                            System.out.print("¿En cual va a competir?: ");
-                            opcionCircuito = sc.nextInt();
-
-                            // creamos la funcion random para poder mostrar si a perdido o a ganado
-                            // declaro una variable para guardar la cantidad que el usuario va a apostar
-                            // y despues creo otra variable para la victoria
-                            // declaro la variable resultado para poder expresar que si sale 0 a perdido pero si sale uno a ganado
-
-                            Random rndm = new Random();
-                            double cantidadApostar = 0;
-                            boolean victoria = false;
-                            int resultado = rndm.nextInt(2);
-                            // declaro un do while para que cuando el usuario tenga que apostar por la carrera tenga que meter si o si una cantidad inferior a su saldo
-
-                            boolean salir = false;
-                            boolean saldoCero = false;
-
-                            do {
-
+                            if (opcionCircuito == 1){
+                                System.out.println("A elegido usted el ciruito de Monaco (Monaco)\n");
+                                System.out.println("Saldo disponible: " + saldoInicial + "\n");
                                 
                                 
-                                if (opcionCircuito == 1){
-                                    System.out.println("A elegido usted el ciruito de Monaco (Monaco)\n");
-                                    System.out.println("Saldo disponible: " + saldoInicial + "\n");
+                                // si el usuario mete una cantidda superior a su saldo preguntara otra vez al usuario que cantida quiere apostar
+                                
                                     
-                                    
-                                    // si el usuario mete una cantidda superior a su saldo preguntara otra vez al usuario que cantida quiere apostar
-                                    do {
-                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
-                                        cantidadApostar = sc.nextDouble();
+                                cantidadApostar = LectorConsola.pedirDecimal(sc, "¿Que cantidad va a apostar?", 0, saldoInicial);
+                                
+                                // si el usuario pulsa 5 saldra del circuito
+                                if (cantidadApostar == 5){
+                                    System.out.println("Saliendo...");
+                                    salir = true;
 
-                                        if (cantidadApostar > saldoInicial){
-                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                            
-                                        }
-
-
-                                    } while (cantidadApostar > saldoInicial);
-                                    
-                                    // si el usuario pulsa 5 saldra del circuito
-                                    if (cantidadApostar == 5){
-                                        System.out.println("Saliendo...");
-                                        salir = true;
-                                    }else{
-
-                                        System.out.println("\n");
-                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                        // declaro variable para hacer una cuanta atras para empezar la carrera
-                                        int cuentaAtras = 3;
-
-                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                            try {
-                                            Thread.sleep(1000);
-                                            } catch (InterruptedException espera1Segundos){
-                                                espera1Segundos.printStackTrace();
-                                            }
-                                        }
-                                        System.out.println("!!! YAA ¡¡¡\n");
-                                        System.out.println("Carrera en curso...");
-
-
-                                        try {
-                                            Thread.sleep(5000);
-                                        } catch (InterruptedException espera5Segundos){
-                                            espera5Segundos.printStackTrace();
-                                        }
-
-                                        if (resultado == 1){
-                                            victoria = true;
-                                            System.out.println("!!! A GANADOO ¡¡¡");
-                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                            saldoInicial += cantidadApostar;
-                                            System.out.println("Saldo actual: " + saldoInicial);
-                                        }else{
-                                            victoria = false;
-                                            saldoInicial -= cantidadApostar;
-                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                            
-                                        }
-
-                                        try {
-                                            Thread.sleep(2000);
-                                        } catch (InterruptedException espera2Segundos){
-                                            espera2Segundos.printStackTrace();
-                                            break;
-                                        }
-
-                                    }
-
-                                    
-
-
-                                }else if (opcionCircuito == 2){
-                                    System.out.println("A elegido usted el ciruito de Jarama (España)");
-                                    System.out.println("Saldo disponible: " + saldoInicial + "\n");
-
-
-                                    do {
-                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
-                                        cantidadApostar = sc.nextDouble();
-                                        
-                                        if (cantidadApostar > saldoInicial){
-                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                            
-                                        }
-
-
-                                    } while (cantidadApostar > saldoInicial);
-
-                                    if (cantidadApostar == 5){
-                                        System.out.println("Saliendo...");
-                                        salir = true;
-                                    }else{
-
-                                        System.out.println("\n");
-                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                        // declaro variable para hacer una cuanta atras para empezar la carrera
-                                        int cuentaAtras = 3;
-
-                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                            try {
-                                            Thread.sleep(1000);
-                                            } catch (InterruptedException espera1Segundos){
-                                                espera1Segundos.printStackTrace();
-                                            }
-                                        }
-                                        System.out.println("!!! YAA ¡¡¡\n");
-                                        System.out.println("Carrera en curso...");
-
-
-                                        try {
-                                            Thread.sleep(5000);
-                                        } catch (InterruptedException espera5Segundos){
-                                            espera5Segundos.printStackTrace();
-                                        }
-
-                                        if (resultado == 1){
-                                            victoria = true;
-                                            System.out.println("!!! A GANADOO ¡¡¡");
-                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                            saldoInicial += cantidadApostar;
-                                            System.out.println("Saldo actual: " + saldoInicial);
-                                        }else{
-                                            victoria = false;
-                                            saldoInicial -= cantidadApostar;
-                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }
-
-                                        try {
-                                            Thread.sleep(2000);
-                                        } catch (InterruptedException espera2Segundos){
-                                            espera2Segundos.printStackTrace();
-                                            break;
-                                        }
-
-                                    }
-                                    
-
-
-                                }else if (opcionCircuito == 3){
-                                    System.out.println("A elegido usted el ciruito de Nurburgrind (Alemania)");
-                                    System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    
-
-                                    do {
-                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
-                                        cantidadApostar = sc.nextDouble();
-                                        
-                                        if (cantidadApostar > saldoInicial){
-                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                            
-                                        }
-
-
-                                    } while (cantidadApostar > saldoInicial);
-
-
-                                    if(cantidadApostar == 5){
-                                        System.out.println("Saliendo...");
-                                        salir = true;
-                                    }else{
-
-                                        System.out.println("\n");
-                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                        // declaro variable para hacer una cuanta atras para empezar la carrera
-                                        int cuentaAtras = 3;
-
-                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                            try {
-                                            Thread.sleep(1000);
-                                            } catch (InterruptedException espera1Segundos){
-                                                espera1Segundos.printStackTrace();
-                                            }
-                                        }
-                                        System.out.println("!!! YAA ¡¡¡\n");
-                                        System.out.println("Carrera en curso...");
-
-
-                                        try {
-                                            Thread.sleep(5000);
-                                        } catch (InterruptedException espera5Segundos){
-                                            espera5Segundos.printStackTrace();
-                                        }
-
-                                        if (resultado == 1){
-                                            victoria = true;
-                                            System.out.println("!!! A GANADOO ¡¡¡");
-                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                            saldoInicial += cantidadApostar;
-                                            System.out.println("Saldo actual: " + saldoInicial);
-                                        }else{
-                                            victoria = false;
-                                            saldoInicial -= cantidadApostar;
-                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }
-
-                                        try {
-                                            Thread.sleep(2000);
-                                        } catch (InterruptedException espera2Segundos){
-                                            espera2Segundos.printStackTrace();
-                                        
-                                        }
-                                    }
-
-                                }else if (opcionCircuito == 4){
-
-                                    System.out.println("A elegido usted el ciruito de Jerez (España)");
-                                    System.out.println("Saldo disponible: " + saldoInicial + "\n");
-                                    
-
-                                    do {
-                                        System.out.print("Cuanta cantidad va a apostar, pulse 5 para salir: ");
-                                        cantidadApostar = sc.nextDouble();
-                                        
-                                        if (cantidadApostar > saldoInicial){
-                                            System.out.println("!!!!ERROR. La cantidad tiene que ser menor a su saldo!!!\n");
-                                            
-                                        }
-
-
-                                    } while (cantidadApostar > saldoInicial);
-
-                                    if (cantidadApostar == 5){
-                                        System.out.println("Saliendo...");
-                                        salir = true;
-                                    }else{
-
-                                        System.out.println("\n");
-                                        System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
-
-                                        // declaro variable para hacer una cuanta atras para empezar la carrera
-                                        int cuentaAtras = 3;
-
-                                        //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
-
-                                        for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
-                                            System.out.println("la carrerra empieza en: " + cuentaAtras);
-                                            try {
-                                            Thread.sleep(1000);
-                                            } catch (InterruptedException espera1Segundos){
-                                                espera1Segundos.printStackTrace();
-                                            }
-                                        }
-                                        System.out.println("!!! YAA ¡¡¡\n");
-                                        System.out.println("Carrera en curso...");
-
-
-                                        try {
-                                            Thread.sleep(5000);
-                                        } catch (InterruptedException espera5Segundos){
-                                            espera5Segundos.printStackTrace();
-                                        }
-
-                                        if (resultado == 1){
-                                            victoria = true;
-                                            System.out.println("!!! A GANADOO ¡¡¡");
-                                            System.out.println("Usted gana -> " +  " + " + cantidadApostar);
-                                            saldoInicial += cantidadApostar;
-                                            System.out.println("Saldo actual: " + saldoInicial);
-                                        }else{
-                                            victoria = false;
-                                            saldoInicial -= cantidadApostar;
-                                            System.out.println("Usted pierde -> " + " - " + cantidadApostar);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }
-
-                                        try {
-                                            Thread.sleep(2000);
-                                        } catch (InterruptedException espera2Segundos){
-                                            espera2Segundos.printStackTrace();
-                                            break;
-                                        }
-
-                                    }     
                                 }else{
-                                    if (opcionCircuito == 5){
-                                        System.out.println("Saliendo de circuitos...\n");
-                                        salir = true;
+
+                                    System.out.println("\n");
+                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                    // declaro variable para hacer una cuanta atras para empezar la carrera
+                                    int cuentaAtras = 3;
+
+                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                        try {
+                                        Thread.sleep(1000);
+                                        } catch (InterruptedException espera1Segundos){
+                                            espera1Segundos.printStackTrace();
+                                        }
+                                    }
+                                    System.out.println("!!! YAA ¡¡¡\n");
+                                    System.out.println("Carrera en curso...");
+
+
+                                    try {
+                                        Thread.sleep(5000);
+                                    } catch (InterruptedException espera5Segundos){
+                                        espera5Segundos.printStackTrace();
+                                    }
+
+                                    if (resultado == 1){
+                                        victoria = true;
+                                        System.out.println("!!! A GANADOO ¡¡¡");
+                                        System.out.println(ColoresJuego.VERDE + "Usted gana -> " +  " + " + cantidadApostar + ColoresJuego.RESET);
+                                        saldoInicial += cantidadApostar;
+                                        System.out.println("Saldo actual: " + saldoInicial);
+                                    }else{
+                                        victoria = false;
+                                        saldoInicial -= cantidadApostar;
+                                        System.out.println(ColoresJuego.ROJO + "Usted pierde -> " + " - " + cantidadApostar + ColoresJuego.RESET);
+                                        System.out.println("Saldo restante: " + saldoInicial);
+                                        
+                                    }
+
+                                    try {
+                                        Thread.sleep(2000);
+                                    } catch (InterruptedException espera2Segundos){
+                                        espera2Segundos.printStackTrace();
+                                        break;
+                                    }
+
+                                }
+
+                                
+
+
+                            }else if (opcionCircuito == 2){
+                                System.out.println("A elegido usted el ciruito de Jarama (España)");
+                                System.out.println("Saldo disponible: " + saldoInicial + "\n");
+
+
+                                cantidadApostar = LectorConsola.pedirDecimal(sc, "¿Que cantidad va a apostar?", 0, saldoInicial);
+
+                                if (cantidadApostar == 5){
+                                    System.out.println("Saliendo...");
+                                    salir = true;
+                                }else{
+
+                                    System.out.println("\n");
+                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                    // declaro variable para hacer una cuanta atras para empezar la carrera
+                                    int cuentaAtras = 3;
+
+                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                        try {
+                                        Thread.sleep(1000);
+                                        } catch (InterruptedException espera1Segundos){
+                                            espera1Segundos.printStackTrace();
+                                        }
+                                    }
+                                    System.out.println("!!! YAA ¡¡¡\n");
+                                    System.out.println("Carrera en curso...");
+
+
+                                    try {
+                                        Thread.sleep(5000);
+                                    } catch (InterruptedException espera5Segundos){
+                                        espera5Segundos.printStackTrace();
+                                    }
+
+                                    if (resultado == 1){
+                                        victoria = true;
+                                        System.out.println("!!! A GANADOO ¡¡¡");
+                                        System.out.println(ColoresJuego.VERDE + "Usted gana -> " +  " + " + cantidadApostar + ColoresJuego.RESET);
+                                        saldoInicial += cantidadApostar;
+                                        System.out.println("Saldo actual: " + saldoInicial);
+                                    }else{
+                                        victoria = false;
+                                        saldoInicial -= cantidadApostar;
+                                        System.out.println(ColoresJuego.ROJO + "Usted pierde -> " + " - " + cantidadApostar + ColoresJuego.RESET);
+                                        System.out.println("Saldo restante: " + saldoInicial);
+                                    }
+
+                                    try {
+                                        Thread.sleep(2000);
+                                    } catch (InterruptedException espera2Segundos){
+                                        espera2Segundos.printStackTrace();
+                                        break;
+                                    }
+
+                                }
+                                
+
+
+                            }else if (opcionCircuito == 3){
+                                System.out.println("A elegido usted el ciruito de Nurburgrind (Alemania)");
+                                System.out.println("Saldo disponible: " + saldoInicial + "\n");
+                                
+
+                                cantidadApostar = LectorConsola.pedirDecimal(sc, "¿Que cantidad va a apostar?", 0, saldoInicial);
+
+
+                                if(cantidadApostar == 5){
+                                    System.out.println("Saliendo...");
+                                    salir = true;
+                                }else{
+
+                                    System.out.println("\n");
+                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                    // declaro variable para hacer una cuanta atras para empezar la carrera
+                                    int cuentaAtras = 3;
+
+                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                        try {
+                                        Thread.sleep(1000);
+                                        } catch (InterruptedException espera1Segundos){
+                                            espera1Segundos.printStackTrace();
+                                        }
+                                    }
+                                    System.out.println("!!! YAA ¡¡¡\n");
+                                    System.out.println("Carrera en curso...");
+
+
+                                    try {
+                                        Thread.sleep(5000);
+                                    } catch (InterruptedException espera5Segundos){
+                                        espera5Segundos.printStackTrace();
+                                    }
+
+                                    if (resultado == 1){
+                                        victoria = true;
+                                        System.out.println("!!! A GANADOO ¡¡¡");
+                                        System.out.println(ColoresJuego.VERDE + "Usted gana -> " +  " + " + cantidadApostar + ColoresJuego.RESET);
+                                        saldoInicial += cantidadApostar;
+                                        System.out.println("Saldo actual: " + saldoInicial);
+                                    }else{
+                                        victoria = false;
+                                        saldoInicial -= cantidadApostar;
+                                        System.out.println(ColoresJuego.ROJO + "Usted pierde -> " + " - " + cantidadApostar + ColoresJuego.RESET);
+                                        System.out.println("Saldo restante: " + saldoInicial);
+                                    }
+
+                                    try {
+                                        Thread.sleep(2000);
+                                    } catch (InterruptedException espera2Segundos){
+                                        espera2Segundos.printStackTrace();
+                                    
                                     }
                                 }
-                            } while (!salir && saldoInicial > 0);
-                        } while (opcionCircuito != 5 && saldoInicial > 0);
+
+                            }else if (opcionCircuito == 4){
+
+                                System.out.println("A elegido usted el ciruito de Jerez (España)");
+                                System.out.println("Saldo disponible: " + saldoInicial + "\n");
+                                
+
+                                cantidadApostar = LectorConsola.pedirDecimal(sc, "¿Que cantidad va a apostar?", 0, saldoInicial);
+
+                                if (cantidadApostar == 5){
+                                    System.out.println("Saliendo...");
+                                    salir = true;
+                                }else{
+
+                                    System.out.println("\n");
+                                    System.out.println("Usted va a apostar -> " + cantidadApostar + " euros\n");
+
+                                    // declaro variable para hacer una cuanta atras para empezar la carrera
+                                    int cuentaAtras = 3;
+
+                                    //creamos el bucle el cual va hacer la cuenta a tras para empezar la carrera
+
+                                    for (cuentaAtras = 3; cuentaAtras >= 1; cuentaAtras--){
+                                        System.out.println("la carrerra empieza en: " + cuentaAtras);
+                                        try {
+                                        Thread.sleep(1000);
+                                        } catch (InterruptedException espera1Segundos){
+                                            espera1Segundos.printStackTrace();
+                                        }
+                                    }
+                                    System.out.println("!!! YAA ¡¡¡\n");
+                                    System.out.println("Carrera en curso...");
+
+
+                                    try {
+                                        Thread.sleep(5000);
+                                    } catch (InterruptedException espera5Segundos){
+                                        espera5Segundos.printStackTrace();
+                                    }
+
+                                    if (resultado == 1){
+                                        victoria = true;
+                                        System.out.println("!!! A GANADOO ¡¡¡");
+                                        System.out.println(ColoresJuego.VERDE + "Usted gana -> " +  " + " + cantidadApostar + ColoresJuego.RESET);
+                                        saldoInicial += cantidadApostar;
+                                        System.out.println("Saldo actual: " + saldoInicial);
+                                    }else{
+                                        victoria = false;
+                                        saldoInicial -= cantidadApostar;
+                                        System.out.println(ColoresJuego.ROJO + "Usted pierde -> " + " - " + cantidadApostar + ColoresJuego.RESET);
+                                        System.out.println("Saldo restante: " + saldoInicial);
+                                    }
+
+                                    try {
+                                        Thread.sleep(2000);
+                                    } catch (InterruptedException espera2Segundos){
+                                        espera2Segundos.printStackTrace();
+                                        break;
+                                    }
+
+                                }     
+                            }else{
+                                if (opcionCircuito == 5){
+                                    System.out.println("Saliendo de circuitos...\n" + ColoresJuego.RESET);
+                                    salir = true;
+                                }
+                            }
+                        } while (!salir && saldoInicial > 0);
                     }
 
                     break;
