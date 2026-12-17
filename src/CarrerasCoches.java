@@ -66,6 +66,339 @@ public class CarrerasCoches {
 
     // MODULARIZAR EL CASO UNO DEL JUEGO
 
+    private static ArrayList<String> cochesComprados = new ArrayList<>();
+
+    public static void mostrarGaraje(){
+
+        System.out.println(ColoresJuego.CIAN + "-----BIENVENIDO A TU GARAJE-----\n" + ColoresJuego.RESET);
+
+        if (cochesComprados.size() > 0) {
+            System.out.println(ColoresJuego.CIAN +"-----TUS COCHES COMPRADOS-----\n"+ColoresJuego.RESET);
+            System.out.println("Coches en propiedad: " + cochesComprados + "\n");
+        }else{
+            if (cochesComprados.size() == 0){
+                System.out.println(ColoresJuego.CIAN+"-----TUS COCHES COMPRADOS-----\n"+ColoresJuego.RESET);
+                
+            }
+            System.out.println(ColoresJuego.ROJO +"====================================================");
+            System.out.println(" |Actualmente no tiene coches comprados en su garaje. |\nAcceda en ||Comprar Coches|| para tener un coche.  |");
+            System.out.println( "====================================================\n" + ColoresJuego.RESET);
+        }
+
+    }
+
+    // MODULARIZAR EL CASO DOS JUEGO Y DENTRO DE EL CASO DOS CADA CASO LO VOY A MODULAR
+    // SOLO DECLARO SALDO INICIAL YA QUE LAS DEMAS VARIABLES DE LAS CARAACTERISTICAS DE LOS COCHES LAS TENDO DECLARADAS ARRIBA
+    private static double saldoInicial;
+
+
+    public static void comprarBmw(){
+
+        if (saldoInicial >= PRECIO_BMW) {
+                                    
+            // PONEMOS LA FRASE DE COMRA EN CURSO PARA QUE SE SEPA QUE SE ESTA HACIENDO LA COMPRA
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+
+            
+
+            // HACEMOS UNA ESPERA DE 2 SEGUNDOS PARA HACER MAS REAL LA COMPRA
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){ // CON InterruptedException CONTROLAMOS LOS ERRORES PARA QUE NO PUEDA SER INTERRIMPIDO POR OTRO HILO
+                espera3Segundos.printStackTrace();
+            }
+
+            //  CON .contains COMPRUEBO SI ESE COCHE YA ESTA EN EL GARAJE, SI NO ESTA LO COMPRARA Y LO AÑADIRA A EL ARRAY LIST
+
+            if (cochesComprados.contains(bmw)){
+                System.out.println(ColoresJuego.ROJO+"No puedes comprar este coche otra vez, ya lo tienes"+ColoresJuego.RESET);
+            }else{
+                System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + bmw + "\n"+ColoresJuego.RESET);
+                saldoInicial = saldoInicial - PRECIO_BMW;
+                cochesComprados.add(bmw); // añadimos el coche que a acaba de comprar a la lista de cochesComprados
+                System.out.println("Se acaba de añadir a tu garaje el coche: " + bmw + "\n"); // le decimos que se acaba de añadir
+                System.out.println("Saldo restante: " + saldoInicial + "\n");
+            }
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera2Segundos){
+                espera2Segundos.printStackTrace();
+            }
+
+        } else{
+
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (saldoInicial < PRECIO_BMW){
+                System.out.println(ColoresJuego.ROJO +"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
+            }
+        }
+
+    }
+
+    // MODULAMOS LA COMPRA DEL SEGUNDO COCHE QUE YA NO HACE FALTA DECLARA NINGUNA VARIABLE YA QUE ESTAN TODAS CREADAS ARRIBA
+
+    public static void comprarMercedes(){
+
+        if (saldoInicial >= PRECIO_MERCEDES) {
+
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (cochesComprados.contains(mercedes)){
+                System.out.println(ColoresJuego.ROJO+"ERROR. No puedes comprar este coche ya lo tienes."+ColoresJuego.RESET);
+            }else{
+                System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + mercedes + "\n"+ColoresJuego.RESET);
+                saldoInicial = saldoInicial - PRECIO_MERCEDES;
+                cochesComprados.add(mercedes);
+                System.out.println("Se acaba de añadir a tu garaje el coche: " + mercedes + "\n");
+                System.out.println("Saldo restante: " + saldoInicial + "\n");
+            }
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera2Segundos){
+                espera2Segundos.printStackTrace();
+            }
+
+        } else{
+
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" +ColoresJuego.RESET);
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (saldoInicial < PRECIO_MERCEDES){
+                System.out.println(ColoresJuego.ROJO+"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
+            }
+        }
+    }
+
+    public static void comprarFerrari(){
+        if (saldoInicial >= PRECIO_FERRARI) {
+
+            System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" +ColoresJuego.RESET);
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (cochesComprados.contains(ferrari)){
+                System.out.println(ColoresJuego.ROJO + "ERROR. No puedes comprar este coche, ya lo tienes" + ColoresJuego.RESET);
+            }else{
+                System.out.println(ColoresJuego.VERDE + "¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + ferrari + "\n" + ColoresJuego.RESET);
+                saldoInicial = saldoInicial - PRECIO_FERRARI;
+                cochesComprados.add(ferrari);
+                System.out.println("Se acaba de añadir a tu garaje el coche: " + ferrari + "\n");
+                System.out.println("Saldo restante: " + saldoInicial + "\n");
+            }
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera2Segundos){
+                espera2Segundos.printStackTrace();
+            }
+
+        } else{
+            System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+            if (saldoInicial < PRECIO_FERRARI){
+                System.out.println(ColoresJuego.ROJO + "¡¡¡ ERROR. SALDO INSUFICIENTE !!!" + ColoresJuego.RESET);
+            }
+        }
+    }
+
+    public static void comprarPorsche(){
+
+        if (saldoInicial >= PRECIO_PORSCHE) {
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (cochesComprados.contains(porsche)){
+                System.out.println(ColoresJuego.ROJO + "ERROR. No puede comprar este coche, ya lo tiene" + ColoresJuego.RESET);
+            }else{
+                System.out.println("¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + porsche + "\n");
+                saldoInicial = saldoInicial - PRECIO_PORSCHE;
+                cochesComprados.add(porsche);
+                System.out.println("Se acaba de añadir a tu garaje el coche: " + porsche + "\n");
+                System.out.println("Saldo restante: " + saldoInicial + "\n");
+            }
+
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera2Segundos){
+                espera2Segundos.printStackTrace();
+            }
+
+        } else{
+            System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException espera3Segundos){
+                espera3Segundos.printStackTrace();
+            }
+
+            if (saldoInicial < PRECIO_PORSCHE){
+                System.out.println(ColoresJuego.ROJO + "¡¡¡ERROR. SALDO INSUFICIENTE !!!\n" + ColoresJuego.RESET);
+            }
+        }
+    }
+
+    // MODULAMOS CADA SUBIDA DE NIVEL DE CADA COCHE
+
+    private static boolean ningunCoche = false;
+    private static int k = 0;
+    private static int i = 0;
+    private static int j = 0;
+    private static int opcionModificacion = 0;
+    private static int cocheElegido;
+    
+
+    public static void mejorarBmw(int[] nivelesBmw){
+
+
+        if(cochesComprados.get(i).equals(bmw)){
+
+            if(nivelesBmw[0] == 1){
+                nivelesBmw[0] = 2;
+                saldoInicial -= 100;
+                System.out.println(ColoresJuego.VERDE +"Acabas de mejorar el motor al nivel -> " + nivelesBmw[0] + ColoresJuego.RESET);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesBmw[0] == 2){
+                nivelesBmw[0] = 3;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesBmw[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesBmw[0] == 3){
+                nivelesBmw[0] = 4;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesBmw[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else{
+                if(nivelesBmw[0] == 4){
+                System.out.println("¡¡¡ NIVEL MAXIMO !!!");
+                }
+            }
+
+        }
+
+        
+    }
+
+    public static void mejorarMercedes(int[] nivelesMer){
+
+        if(cochesComprados.get(i).equals(mercedes)){
+
+            if(nivelesMer[0] == 1){
+                nivelesMer[0] = 2;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesMer[0] == 2){
+                nivelesMer[0] = 3;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesMer[0] == 3){
+                nivelesMer[0] = 4;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else{
+                if(nivelesMer[0] == 4){
+                    System.out.println("¡¡¡ NIVEL MAXIMO !!!");
+                }
+            }
+
+        }
+
+    }
+
+    public static void mejorarFerrari(int[] nivelesFer){
+
+        if(cochesComprados.get(i).equals(ferrari)){
+
+            if(nivelesFer[0] == 1){
+                nivelesFer[0] = 2;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesFer[0] == 2){
+                nivelesFer[0] = 3;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesFer[0] == 3){
+                nivelesFer[0] = 4;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else{
+                if(nivelesFer[0] == 4){
+                    System.out.println("¡¡¡ NIVEL MAXIMO !!!");
+                }
+            }
+
+        }
+
+    }
+
+    public static void mejorarPorsche(int[] nivelesPor){
+
+        if(cochesComprados.get(i).equals(porsche)){
+
+            if(nivelesPor[0] == 1){
+                nivelesPor[0] = 2;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesPor[0] == 2){
+                nivelesPor[0] = 3;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else if(nivelesPor[0] == 3){
+                nivelesPor[0] = 4;
+                saldoInicial -= 100;
+                System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
+                System.out.println("Saldo restante: " + saldoInicial);
+            }else{
+                if(nivelesPor[0] == 4){
+                    System.out.println("¡¡¡ NIVEL MAXIMO !!!");
+                }
+            }
+        }
+
+    }
+
+    
+
 
 
     public static void main(String[] args) {
@@ -82,7 +415,7 @@ public class CarrerasCoches {
 
         int opcion = 0;
         double saldoInicial = 100000.00;
-        ArrayList<String> cochesComprados = new ArrayList<>();
+        
 
         // declaro los niveles de los componentes de cada coche
         // los declaro aqui ya que al declararlos dentro del bucle en el que estan las mejoras de los componentes
@@ -102,36 +435,6 @@ public class CarrerasCoches {
         int[] nivelesMer = {1, 1, 1, 1};
         int[] nivelesFer = {1, 1, 1, 1};
         int[] nivelesPor = {1, 1, 1, 1};
-
-        
-        
-        //BMW
-        //mejorar el cero a cien si el usuario mejora el motor del coche
-        final double NIVELDOSBMWMOTOR = 4.9;
-        final double NIVELTRESBMWMOTOR = 4.3;
-        final double NIVELCUATROBMWMOTOR = 3.6;
-        
-        // MERCEDES
-        //mejorar el cero a cien si el usuario mejora el motor del coche
-        final double NIVELDOSMERMOTOR = 3.7;
-        final double NIVELTRESMERMOTOR = 3.3;
-        final double NIVELCUATROMERMOTOR = 2.8;
-       
-
-        //Ferrari SF90
-        
-        //mejorar el cero a cien si el usuario mejora el motor del coche
-        final double NIVELDOSFERMOTOR = 2.9;
-        final double NIVELTRESFERMOTOR = 2.5;
-        final double NIVELCUATROFFERMOTOR = 1.9;
-       
-
-        // Porsche gt3 rs
-       
-        //mejorar el cero a cien si el usuario mejora el motor del coche
-        final double NIVELDOSPORMOTOR = 3.7;
-        final double NIVELTRESPORMOTOR = 3.4;
-        final double NIVELCUATROPORMOTOR = 2.9;
        
 
         // MOSTRAMOS LA EXPLICACION DEL JUEGO QUE YA ESTA MODULARIZADO
@@ -170,20 +473,9 @@ public class CarrerasCoches {
 
             switch (opcion) {
                 case 1:
-                    System.out.println(ColoresJuego.CIAN + "-----BIENVENIDO A TU GARAJE-----\n" + ColoresJuego.RESET);
+                    
+                    mostrarGaraje();
 
-                    if (cochesComprados.size() > 0) {
-                        System.out.println(ColoresJuego.CIAN +"-----TUS COCHES COMPRADOS-----\n"+ColoresJuego.RESET);
-                        System.out.println("Coches en propiedad: " + cochesComprados + "\n");
-                    }else{
-                        if (cochesComprados.size() == 0){
-                            System.out.println(ColoresJuego.CIAN+"-----TUS COCHES COMPRADOS-----\n"+ColoresJuego.RESET);
-                            
-                        }
-                        System.out.println(ColoresJuego.ROJO +"====================================================");
-                        System.out.println(" |Actualmente no tiene coches comprados en su garaje. |\nAcceda en ||Comprar Coches|| para tener un coche.  |");
-                        System.out.println( "====================================================\n" + ColoresJuego.RESET);
-                    }
                     break;
                 case 2:
 
@@ -217,180 +509,23 @@ public class CarrerasCoches {
                         switch (opcionComprarCoche) {
                             case 1:
                                 
-                                if (saldoInicial >= PRECIO_BMW) {
-                                    
-                                    // PONEMOS LA FRASE DE COMRA EN CURSO PARA QUE SE SEPA QUE SE ESTA HACIENDO LA COMPRA
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-
-                                    
-
-                                    // HACEMOS UNA ESPERA DE 2 SEGUNDOS PARA HACER MAS REAL LA COMPRA
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){ // CON InterruptedException CONTROLAMOS LOS ERRORES PARA QUE NO PUEDA SER INTERRIMPIDO POR OTRO HILO
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    //  CON .contains COMPRUEBO SI ESE COCHE YA ESTA EN EL GARAJE, SI NO ESTA LO COMPRARA Y LO AÑADIRA A EL ARRAY LIST
-
-                                    if (cochesComprados.contains(bmw)){
-                                        System.out.println(ColoresJuego.ROJO+"No puedes comprar este coche otra vez, ya lo tienes"+ColoresJuego.RESET);
-                                    }else{
-                                        System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + bmw + "\n"+ColoresJuego.RESET);
-                                        saldoInicial = saldoInicial - PRECIO_BMW;
-                                        cochesComprados.add(bmw); // añadimos el coche que a acaba de comprar a la lista de cochesComprados
-                                        System.out.println("Se acaba de añadir a tu garaje el coche: " + bmw + "\n"); // le decimos que se acaba de añadir
-                                        System.out.println("Saldo restante: " + saldoInicial + "\n");
-                                    }
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                    }
-
-                                } else{
-
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (saldoInicial < PRECIO_BMW){
-                                        System.out.println(ColoresJuego.ROJO +"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
-                                    }
-                                }
-
-                                
+                                // IMPRIMIMOS LO QUE MUESTRA EL CODIGO MODULARIZADO DE LA COMPRA DEL COCHE BMW Y ASI HARE DURANTE ESTOS 4 CASOS
+                                comprarBmw();
 
                                 break;
                             case 2:
 
-                                if (saldoInicial >= PRECIO_MERCEDES) {
-
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (cochesComprados.contains(mercedes)){
-                                        System.out.println(ColoresJuego.ROJO+"ERROR. No puedes comprar este coche ya lo tienes."+ColoresJuego.RESET);
-                                    }else{
-                                        System.out.println(ColoresJuego.VERDE +"¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + mercedes + "\n"+ColoresJuego.RESET);
-                                        saldoInicial = saldoInicial - PRECIO_MERCEDES;
-                                        cochesComprados.add(mercedes);
-                                        System.out.println("Se acaba de añadir a tu garaje el coche: " + mercedes + "\n");
-                                        System.out.println("Saldo restante: " + saldoInicial + "\n");
-                                    }
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                    }
-
-                                } else{
-
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" +ColoresJuego.RESET);
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (saldoInicial < PRECIO_MERCEDES){
-                                        System.out.println(ColoresJuego.ROJO+"¡¡¡ ERROR. SALDO INSUFICIENTE !!!\n"+ColoresJuego.RESET);
-                                    }
-                                }
+                                comprarMercedes();
 
                                 break;
                             case 3:
 
-                                if (saldoInicial >= PRECIO_FERRARI) {
-
-                                    System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" +ColoresJuego.RESET);
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (cochesComprados.contains(ferrari)){
-                                        System.out.println(ColoresJuego.ROJO + "ERROR. No puedes comprar este coche, ya lo tienes" + ColoresJuego.RESET);
-                                    }else{
-                                        System.out.println(ColoresJuego.VERDE + "¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + ferrari + "\n" + ColoresJuego.RESET);
-                                        saldoInicial = saldoInicial - PRECIO_FERRARI;
-                                        cochesComprados.add(ferrari);
-                                        System.out.println("Se acaba de añadir a tu garaje el coche: " + ferrari + "\n");
-                                        System.out.println("Saldo restante: " + saldoInicial + "\n");
-                                    }
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                    }
-
-                                } else{
-                                    System.out.println(ColoresJuego.VERDE +"COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-                                    if (saldoInicial < PRECIO_FERRARI){
-                                        System.out.println(ColoresJuego.ROJO + "¡¡¡ ERROR. SALDO INSUFICIENTE !!!" + ColoresJuego.RESET);
-                                    }
-                                }
+                                comprarFerrari();
 
                                 break;
                             case 4:
 
-                                if (saldoInicial >= PRECIO_PORSCHE) {
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (cochesComprados.contains(porsche)){
-                                        System.out.println(ColoresJuego.ROJO + "ERROR. No puede comprar este coche, ya lo tiene" + ColoresJuego.RESET);
-                                    }else{
-                                        System.out.println("¡¡¡Enhorabuenaa!!!, te acabas de comprar el coche: " + porsche + "\n");
-                                        saldoInicial = saldoInicial - PRECIO_PORSCHE;
-                                        cochesComprados.add(porsche);
-                                        System.out.println("Se acaba de añadir a tu garaje el coche: " + porsche + "\n");
-                                        System.out.println("Saldo restante: " + saldoInicial + "\n");
-                                    }
-
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera2Segundos){
-                                        espera2Segundos.printStackTrace();
-                                    }
-
-                                } else{
-                                    System.out.println(ColoresJuego.VERDE + "COMPRA EN CURSO...\n" + ColoresJuego.RESET);
-                                    try {
-                                        Thread.sleep(2000);
-                                    } catch (InterruptedException espera3Segundos){
-                                        espera3Segundos.printStackTrace();
-                                    }
-
-                                    if (saldoInicial < PRECIO_PORSCHE){
-                                        System.out.println(ColoresJuego.ROJO + "¡¡¡ERROR. SALDO INSUFICIENTE !!!\n" + ColoresJuego.RESET);
-                                    }
-                                }
+                                comprarPorsche();
 
                                 break;
 
@@ -400,18 +535,15 @@ public class CarrerasCoches {
 
                     } while (opcionComprarCoche != 5);
 
-                    break; // para volver al menu principal
+                    break;
 
                     
                 case 3:
                     
-                    boolean ningunCoche = false;
-                    int k = 0;
-                    int opcionModificacion = 0;
-                    int cocheElegido;
+                    
 
                     if (cochesComprados.size() == 0){
-                        System.out.println("No puedes acceder al taller ya que no tiene ningun coche :/\n");
+                        System.out.println(ColoresJuego.ROJO + "No puedes acceder al taller ya que no tiene ningun coche :/\n" + ColoresJuego.RESET);
                         ningunCoche = true;
                     }else{
 
@@ -432,12 +564,10 @@ public class CarrerasCoches {
                                 espera2Segundos.printStackTrace();
                             }
 
-                        int i = 0;
+                        
 
                         for (i = 0; i < cochesComprados.size(); i++){
-                            System.out.println("Has elegido mejorar el coche -> " + cochesComprados.get(i));
-                            
-                            int j = 0;
+                            System.out.println("Has elegido mejorar el coche -> " + cochesComprados.get(i));                            
                             System.out.println("-----COMPONENTES DEL COCHE A MEJORAR-----");
                             String[] componentesCochesMejorar = {"Motor 100 ", "Turbo 150 ", "Transmision 300 ", "Ruedas 230 "};
 
@@ -464,122 +594,19 @@ public class CarrerasCoches {
                                 case 1:
                                     //mejoramos el nivel del BMW
                                     
-                                    if(cochesComprados.get(i).equals(bmw)){
-
-                                        if(nivelesBmw[0] == 1){
-                                            nivelesBmw[0] = 2;
-                                            saldoInicial -= 100;
-                                            System.out.println(ColoresJuego.VERDE +"Acabas de mejorar el motor al nivel -> " + nivelesBmw[0] + ColoresJuego.RESET);
-                                            System.out.println(" CERO A CIEN ANTES: " + ceroCienBmw + "AHORA: " + NIVELDOSBMWMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesBmw[0] == 2){
-                                            nivelesBmw[0] = 3;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesBmw[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELDOSBMWMOTOR + "AHORA: " + NIVELTRESBMWMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesBmw[0] == 3){
-                                            nivelesBmw[0] = 4;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesBmw[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELTRESBMWMOTOR + " AHORA: " + NIVELCUATROBMWMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else{
-                                            if(nivelesBmw[0] == 4){
-                                            System.out.println("¡¡¡ NIVEL MAXIMO !!!");
-                                            }
-                                        }
-
-                                    }
+                                    mejorarBmw(nivelesBmw);
                                     
                                     //mejoramos el nivel de motor del Mercedes
 
-                                    if(cochesComprados.get(i).equals(mercedes)){
-
-                                        if(nivelesMer[0] == 1){
-                                            nivelesMer[0] = 2;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + ceroCienMer + " AHORA: " + NIVELDOSMERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesMer[0] == 2){
-                                            nivelesMer[0] = 3;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELDOSMERMOTOR + " AHORA: " + NIVELTRESMERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesMer[0] == 3){
-                                            nivelesMer[0] = 4;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesMer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELTRESMERMOTOR + "AHORA: " + NIVELCUATROMERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else{
-                                            if(nivelesMer[0] == 4){
-                                                System.out.println("¡¡¡ NIVEL MAXIMO !!!");
-                                            }
-                                        }
-
-                                    }
+                                    mejorarMercedes(nivelesMer);
 
                                     //mejoramos el nivel del motor del ferrari
 
-                                    if(cochesComprados.get(i).equals(ferrari)){
-
-                                        if(nivelesMer[0] == 1){
-                                            nivelesFer[0] = 2;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + ceroCienFer + " AHORA: " + NIVELDOSFERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesMer[0] == 2){
-                                            nivelesFer[0] = 3;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELDOSFERMOTOR + " AHORA: " + NIVELTRESFERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesFer[0] == 3){
-                                            nivelesFer[0] = 4;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesFer[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELTRESFERMOTOR + " AHORA: " + NIVELCUATROFFERMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else{
-                                            if(nivelesFer[0] == 4){
-                                                System.out.println("¡¡¡ NIVEL MAXIMO !!!");
-                                            }
-                                        }
-
-                                    }
+                                    mejorarFerrari(nivelesFer);
                                     
                                     //mejoramos el motor del porsche
 
-                                    if(cochesComprados.get(i).equals(porsche)){
-
-                                        if(nivelesPor[0] == 1){
-                                            nivelesPor[0] = 2;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + ceroCienPor + " AHORA: " + NIVELDOSPORMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesPor[0] == 2){
-                                            nivelesPor[0] = 3;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELDOSPORMOTOR + " AHORA: " + NIVELTRESPORMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else if(nivelesPor[0] == 3){
-                                            nivelesPor[0] = 4;
-                                            saldoInicial -= 100;
-                                            System.out.println("Acabas de mejorar el motor al nivel -> " + nivelesPor[0]);
-                                            System.out.println("CERO A CIEN ANTES: " + NIVELTRESPORMOTOR + " AHORA: " + NIVELCUATROPORMOTOR);
-                                            System.out.println("Saldo restante: " + saldoInicial);
-                                        }else{
-                                            if(nivelesPor[0] == 4){
-                                                System.out.println("¡¡¡ NIVEL MAXIMO !!!");
-                                            }
-                                        }
-                                    }
+                                    mejorarPorsche(nivelesPor);
 
                                     break;
                                 case 2:
