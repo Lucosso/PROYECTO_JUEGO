@@ -120,6 +120,14 @@ en terminal
 
 ## 📌 Estado del proyecto
 
+- v1.2: implementacion de modularizacion en el codigo.
+- Implementacion de colores en el codigo para la mejor experiencia en la ejecucion en terminal
+- Implementacion de el archivo LeerConsola (numeros enteros, numeros decimales y texto que inserte el jugador)
+
+`PENDIENTE POR DESARROLLAR`
+
+- clase Jugador y coche
+
 🚧 En desarrollo.
 
 ---
